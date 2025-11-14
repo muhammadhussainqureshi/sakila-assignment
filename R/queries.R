@@ -19,3 +19,20 @@ q2_avg_rental_rate <- film[
 ]
 
 q2_avg_rental_rate
+
+# Question 3: Count total number of films in each language
+
+# Join film with language on language_id
+film_lang <- merge(
+  film,
+  language,
+  by = "language_id",
+  all.x = TRUE
+)
+
+q3_films_per_lang <- film_lang[
+  , .(film_count = .N),
+  by = name  # 'name' is the language name column
+]
+
+q3_films_per_lang
