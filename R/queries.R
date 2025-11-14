@@ -65,3 +65,18 @@ q5_payment_info <- payment_staff[
 ]
 
 q5_payment_info
+
+# Question 6: Find the films that are not rented
+
+# film_ids that have at least one rental
+rented_films <- unique(
+  inventory[rental, on = "inventory_id", nomatch = 0L]$film_id
+)
+
+# Films that are NOT in rented_films
+q6_unrented_films <- film[
+  !film_id %in% rented_films,
+  .(film_id, title, rating, rental_duration)
+]
+
+q6_unrented_films
