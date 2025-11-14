@@ -36,3 +36,12 @@ q3_films_per_lang <- film_lang[
 ]
 
 q3_films_per_lang
+
+# Question 4: List customers' names and the store they belong to
+
+q4_customer_store <- customer[
+  , .(customer_id, first_name, last_name, store_id)
+]
+
+q4_customer_store
+
