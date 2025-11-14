@@ -9,3 +9,13 @@ q1_films_pg <- film[
 ]
 
 q1_films_pg
+
+# Question 2: Average rental rate of films, grouped by rating
+# (Assumes 'film' data.table is already loaded as in Question 1)
+
+q2_avg_rental_rate <- film[
+  , .(avg_rental_rate = mean(rental_rate)), 
+  by = rating
+]
+
+q2_avg_rental_rate
