@@ -91,3 +91,14 @@ barplot(
   xlab      = "Rating",
   ylab      = "Average Rental Rate"
 )
+
+# Question 7: Plot a graph - Average rental rate by rating
+
+# Make sure q2_avg_rental_rate exists (from Question 2)
+barplot(
+  height    = q2_avg_rental_rate$avg_rental_rate,
+  names.arg = q2_avg_rental_rate$rating,
+  main      = "Average Rental Rate by Film Rating",
+  xlab      = "Rating",
+  ylab      = "Average Rental Rate"
+)
