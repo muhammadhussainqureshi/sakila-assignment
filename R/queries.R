@@ -45,3 +45,23 @@ q4_customer_store <- customer[
 
 q4_customer_store
 
+# Question 5: Display payment amount, date, and staff member
+
+payment_staff <- merge(
+  payment,
+  staff[, .(staff_id, first_name, last_name)],
+  by = "staff_id",
+  all.x = TRUE
+)
+
+q5_payment_info <- payment_staff[
+  , .(
+    payment_id,
+    amount,
+    payment_date,
+    staff_first = first_name,
+    staff_last  = last_name
+  )
+]
+
+q5_payment_info
